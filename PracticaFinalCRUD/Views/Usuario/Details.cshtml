@@ -1,0 +1,78 @@
+@model PracticaFinalCRUD.Models.DetalleUsuario
+
+<h1>Detalles del Usuario</h1>
+
+<div class="card mb-4">
+    <div class="card-body">
+        <div class="row mb-3">
+            <div class="col-md-3">
+                <img src="@Model.Imagen" alt="Foto de perfil" class="img-fluid rounded" style="max-width: 200px;" />
+            </div>
+            <div class="col-md-9">
+                <div class="row mb-2">
+                    <div class="col-md-6">
+                        <label class="form-label"><strong>Nombre:</strong></label>
+                        <p>@Model.Nombre</p>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label"><strong>Apellidos:</strong></label>
+                        <p>@Model.Apellidos</p>
+                    </div>
+                </div>
+                <div class="row mb-2">
+                    <div class="col-md-6">
+                        <label class="form-label"><strong>Email:</strong></label>
+                        <p>@Model.Email</p>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label"><strong>Curso:</strong></label>
+                        <p>@Model.NombreCurso</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<h3>Inscripciones</h3>
+@if (Model.Inscripciones != null && Model.Inscripciones.Count > 0)
+{
+    <table class="table table-striped table-hover">
+        <thead class="table-dark">
+            <tr>
+                <th>Actividad</th>
+                <th>Fecha Inscripción</th>
+                <th>Capitán</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var insc in Model.Inscripciones)
+            {
+                <tr>
+                    <td>@insc.NombreActividad</td>
+                    <td>@insc.FechaInscripcion.ToString("dd/MM/yyyy")</td>
+                    <td>
+                        @if (insc.QuiereSerCapitan)
+                        {
+                            <span class="badge bg-success">Sí</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-secondary">No</span>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <div class="alert alert-info">
+        No tiene inscripciones registradas.
+    </div>
+}
+
+<div class="mt-4">
+    <a asp-controller="Usuario" asp-action="Index" class="btn btn-secondary">Volver</a>
+</div>

@@ -1,0 +1,54 @@
+@model PracticaFinalCRUD.Models.Plantilla
+
+<h1>Crear/Actualizar Plantilla</h1>
+
+<div class="card">
+    <div class="card-body">
+        <form method="post">
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <label class="form-label">Hospital Cod:</label>
+                    <input type="number" class="form-control" name="Hospital_Cod" asp-for="Hospital_Cod" required />
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Sala Cod:</label>
+                    <input type="number" class="form-control" name="Sala_Cod" asp-for="Sala_Cod" required />
+                </div>
+            </div>
+
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <label class="form-label">Empleado No:</label>
+                    <input type="number" class="form-control" name="Empleado_No" asp-for="Empleado_No" required />
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Apellido:</label>
+                    <input type="text" class="form-control" name="Apellido" asp-for="Apellido" required />
+                </div>
+            </div>
+
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <label class="form-label">Función:</label>
+                    <input type="text" class="form-control" name="Funcion" asp-for="Funcion" required />
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Turno:</label>
+                    <input type="text" class="form-control" name="Turno" asp-for="Turno" required />
+                </div>
+            </div>
+
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <label class="form-label">Salario:</label>
+                    <input type="number" class="form-control" name="Salario" asp-for="Salario" required />
+                </div>
+            </div>
+
+            <div class="mt-4">
+                <button type="submit" class="btn btn-success">Guardar</button>
+                <a asp-controller="Plantilla" asp-action="Index" class="btn btn-secondary">Cancelar</a>
+            </div>
+        </form>
+    </div>
+</div>

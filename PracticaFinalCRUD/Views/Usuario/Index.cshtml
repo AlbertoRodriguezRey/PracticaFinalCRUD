@@ -1,0 +1,30 @@
+@model List<UsuarioTajamar>
+
+<h1>Usuarios Tajamar</h1>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Nombre Completo</th>
+            <th>Email</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Nombre @item.Apellidos</td>
+                <td>@item.Email</td>
+                <td>
+                    <a asp-controller="Usuario"
+                       asp-action="Details"
+                       asp-route-idUsuario="@item.IdUsuario"
+                       class="btn btn-info">
+                        Detalles
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

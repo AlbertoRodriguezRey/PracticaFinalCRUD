@@ -1,0 +1,38 @@
+﻿@model List<Plantilla>
+
+<h1>
+    Plantillas
+</h1>
+
+<div class="mb-3">
+    <a asp-controller="Plantilla" asp-action="Create" class="btn btn-success">Crear Plantilla</a>
+</div>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Hospital Cod</th>
+            <th>Empleado No</th>
+            <th>Apellido</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Hospital_Cod</td>
+                <td>@item.Empleado_No</td>
+                <td>@item.Apellido</td>
+                <td>
+                    <a asp-controller="Plantilla"
+                       asp-action="Details"
+                       asp-route-empleado_no="@item.Empleado_No"
+                       class="btn btn-info">
+                        Details
+                    </a>
+                </td>
+            </tr>
+        }
+    
+</table>

@@ -1,0 +1,51 @@
+@model PracticaFinalCRUD.Models.Plantilla
+
+<h1>Detalles de Plantilla</h1>
+
+<div class="card">
+    <div class="card-body">
+        <div class="row mb-3">
+            <div class="col-md-6">
+                <label class="form-label"><strong>Hospital Cod:</strong></label>
+                <p class="form-control-plaintext">@Model.Hospital_Cod</p>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label"><strong>Sala Cod:</strong></label>
+                <p class="form-control-plaintext">@Model.Sala_Cod</p>
+            </div>
+        </div>
+
+        <div class="row mb-3">
+            <div class="col-md-6">
+                <label class="form-label"><strong>Empleado No:</strong></label>
+                <p class="form-control-plaintext">@Model.Empleado_No</p>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label"><strong>Apellido:</strong></label>
+                <p class="form-control-plaintext">@Model.Apellido</p>
+            </div>
+        </div>
+
+        <div class="row mb-3">
+            <div class="col-md-6">
+                <label class="form-label"><strong>Función:</strong></label>
+                <p class="form-control-plaintext">@Model.Funcion</p>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label"><strong>Turno:</strong></label>
+                <p class="form-control-plaintext">@Model.Turno</p>
+            </div>
+        </div>
+
+        <div class="row mb-3">
+            <div class="col-md-6">
+                <label class="form-label"><strong>Salario:</strong></label>
+                <p class="form-control-plaintext">@Model.Salario</p>
+            </div>
+        </div>
+
+        <div class="mt-4">
+            <a asp-controller="Plantilla" asp-action="Index" class="btn btn-secondary">Volver</a>
+        </div>
+    </div>
+</div>
